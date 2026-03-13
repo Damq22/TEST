@@ -1,0 +1,74 @@
+====================================
+SETUP KEHADIRAN MASJID - MySQL (XAMPP)
+====================================
+
+PERSIAPAN:
+1. XAMPP HARUS DIJALANKAN
+   - Start Apache dan MySQL di XAMPP Control Panel
+   - Aplikasi menggunakan MySQL database dari XAMPP
+   - Default MySQL credentials: root / (empty password)
+
+2. BUKA Terminal/CMD di folder KEHADIRAN_KE_MASJID
+
+LANGKAH-LANGKAH SETUP:
+
+1️⃣  START XAMPP:
+   - Buka XAMPP Control Panel
+   - Start Apache dan MySQL modules
+   - Pastikan MySQL running di port 3306
+
+2️⃣  INSTALL DEPENDENCIES:
+   npm install
+
+3️⃣  JALANKAN SERVER:
+   npm start
+
+   Atau:
+   node server.js
+
+4️⃣  TUNGGU HINGGA MUNCUL OUTPUT:
+   ✓ MySQL connection pool created
+   ✓ MySQL connection test successful
+   ✓ Database created or already exists
+   ✓ Created admins table
+   ✓ Created courses table
+   ✓ Created registrations table
+   ✓ Created attendance table
+   ✓ Inserted default admin (username: admin, password: admin123)
+   ✓ Inserted default courses
+   ✓✓✓ MySQL Database initialized successfully! ✓✓✓
+   Server running on http://localhost:3000
+   Admin credentials: username=admin, password=admin123
+
+5️⃣  BUKA BROWSER:
+   http://localhost:3000
+
+6️⃣  LOGIN DENGAN:
+   Username: admin
+   Password: admin123
+
+====================================
+
+DATABASE CONFIGURATION:
+🗄️  Database: mosque_attendance
+👤 User: root
+🔑 Password: (empty)
+🌐 Host: localhost
+🔌 Port: 3306
+
+TABLES YANG TERSEDIA:
+✓ admins - Admin user credentials
+✓ courses - Mosque courses/classes
+✓ registrations - User registrations
+✓ attendance - Attendance records
+
+====================================
+
+BACKUP DATABASE:
+Untuk backup MySQL database, gunakan phpMyAdmin di XAMPP:
+1. Buka http://localhost/phpmyadmin
+2. Pilih database 'mosque_attendance'
+3. Klik 'Export' untuk backup
+4. Klik 'Import' untuk restore
+
+====================================

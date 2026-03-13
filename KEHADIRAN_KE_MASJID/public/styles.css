@@ -1,0 +1,146 @@
+/* --- REVERT TO ORIGINAL DESIGN --- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f9fa;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background: var(--main-green) !important;
+    color: #fff;
+}
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff !important;
+}
+
+.btn-primary {
+    background: var(--main-green) !important;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 4px;
+}
+.btn-primary:hover {
+    background: #146c43 !important;
+}
+
+.card {
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: none;
+}
+.card-header {
+    background: var(--main-green) !important;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 6px 6px 0 0;
+}
+
+.table th {
+    background: #e9ecef;
+    color: var(--main-green) !important;
+    font-weight: 600;
+}
+.table td {
+    color: #212529;
+}
+
+footer {
+    background: var(--main-green) !important;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 1rem;
+    margin-top: 2rem;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+.page {
+    margin-top: 2rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.real-mosque-img {
+    width: 300px;
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 1rem auto;
+    display: block;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #2196f3 0%, #21cbf3 100%);
+    color: #fff;
+    padding: 4rem 0 3rem 0;
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+}
+.hero-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 1.2rem;
+}
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: #e3f2fd;
+    margin-bottom: 2.2rem;
+}
+.hero-buttons .btn {
+    font-size: 1.1rem;
+    padding: 0.8rem 2.2rem;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.hero-mosque-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+.real-mosque-img {
+    width: 340px;
+    max-width: 95%;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.18);
+    margin-top: 18px;
+    margin-bottom: 18px;
+    object-fit: cover;
+}
+@media (max-width: 900px) {
+    .hero-title { font-size: 1.3rem; }
+    .real-mosque-img { width: 220px; }
+    .container { max-width: 98%; }
+}
+@media (max-width: 600px) {
+    .hero-title { font-size: 1rem; }
+    .real-mosque-img { width: 100px; }
+    .hero-section { padding: 1.2rem 0 0.8rem 0; }
+    .container { padding: 0.8rem 0.3rem; }
+    .section-title { font-size: 1rem; }
+}
+/* --- END ORIGINAL DESIGN --- */
+
+/* Hijau Islamik utama */
+:root {
+    --main-green: #198754;
+}

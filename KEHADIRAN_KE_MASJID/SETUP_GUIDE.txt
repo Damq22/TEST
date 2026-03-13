@@ -1,0 +1,225 @@
+╔════════════════════════════════════════════════════════════════╗
+║         KEHADIRAN KE MASJID - ATTENDANCE SYSTEM               ║
+║              Quick Setup & Usage Guide                        ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 PROJECT DETAILS
+─────────────────────────────────────────────────────────────────
+Project Name: KEHADIRAN KE MASJID (Mosque Attendance System)
+Version: 1.0.0
+Language: English
+Location: KEHADIRAN_KE_MASJID folder
+
+🚀 HOW TO START THE APPLICATION
+─────────────────────────────────────────────────────────────────
+
+EASY METHOD (Recommended):
+1. Double-click the "START.bat" file in the KEHADIRAN_KE_MASJID folder
+2. The application will automatically open in your browser
+3. Done! The system is ready to use
+
+MANUAL METHOD:
+1. Open PowerShell or Command Prompt
+2. Navigate to: c:\Users\User\OneDrive\文件\TEST\KEHADIRAN_KE_MASJID
+3. Run: node server.js
+4. Open browser and go to: http://localhost:3000
+5. The system is ready to use
+
+✅ FIRST TIME SETUP
+─────────────────────────────────────────────────────────────────
+If it's your first time running the application:
+
+1. Open PowerShell as Administrator
+2. Run: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+3. Navigate to the project folder
+4. Run: npm install
+5. Then use one of the startup methods above
+
+🔐 LOGIN CREDENTIALS (Admin)
+─────────────────────────────────────────────────────────────────
+Username: admin
+Password: admin123
+
+📚 AVAILABLE COURSES
+─────────────────────────────────────────────────────────────────
+1. Quran Reading Class
+2. Islamic Studies
+3. Arabic Language
+
+👥 USER FEATURES
+─────────────────────────────────────────────────────────────────
+
+REGISTER FOR COURSE:
+➊ Click "User Registration" on the login page
+➋ Fill in your details:
+   - Full Name (required)
+   - IC Number (required)
+   - Email
+   - Phone Number
+   - Select a Course (required)
+➌ Click "Register" to complete registration
+➍ You can then mark your attendance
+
+MARK ATTENDANCE:
+➊ Enter your details:
+   - Full Name (required)
+   - IC Number (required)
+   - Phone Number
+   - Email
+   - Select your Course (required)
+➋ Click "Mark Present"
+➌ System automatically records the time
+➍ You're done! Your attendance is recorded
+
+👨‍💼 ADMIN FEATURES
+─────────────────────────────────────────────────────────────────
+
+VIEW REGISTRATIONS:
+1. Login with admin credentials
+2. Go to "Registrations" tab
+3. View all registered users
+4. Filter by course: Select a course from dropdown
+5. Search: Type name or IC number to search
+6. Click "Search" to apply filters
+
+VIEW ATTENDANCE:
+1. After login, go to "Attendance" tab
+2. Filter options:
+   - Filter by Course: Select from dropdown
+   - Filter by Date: Select date with date picker
+   - Search: Type name or IC number
+3. Click "Search" to apply filters
+4. View attendance records with:
+   - User name
+   - IC number
+   - Phone & Email
+   - Course name (color tagged)
+   - Attendance date and time (precise to seconds)
+   - Status (Present)
+
+🔄 SYSTEM WORKFLOW
+─────────────────────────────────────────────────────────────────
+
+For Users:
+Login Page → User Registration → Mark Attendance → Success
+
+For Admin:
+Login Page → Admin Dashboard → View Registrations/Attendance
+
+📁 PROJECT FILES
+─────────────────────────────────────────────────────────────────
+- server.js           → Backend API server
+- database.js         → Database setup & configuration
+- public/index.html   → Main user interface
+- public/app.js       → Frontend JavaScript logic
+- public/styles.css   → Beautiful stylesheet
+- kehadiran.db        → Database file (auto-created)
+- package.json        → Project dependencies
+- README.md           → Detailed documentation
+- START.bat           → Easy startup script
+
+🌐 BROWSER ACCESS
+─────────────────────────────────────────────────────────────────
+Default URL: http://localhost:3000
+
+Works best with:
+- Google Chrome
+- Mozilla Firefox
+- Microsoft Edge
+- Safari
+
+📱 RESPONSIVE DESIGN
+─────────────────────────────────────────────────────────────────
+✓ Desktop (1920px and above)
+✓ Laptop (1024px - 1919px)
+✓ Tablet (768px - 1023px)
+✓ Mobile (Below 768px)
+
+🛠️ TECHNICAL DETAILS
+─────────────────────────────────────────────────────────────────
+Backend: Node.js + Express.js
+Frontend: HTML5 + CSS3 + JavaScript
+Database: SQLite3
+UI Framework: Bootstrap 5
+Icons: Font Awesome 6
+Port: 3000
+
+💾 DATABASE INFO
+─────────────────────────────────────────────────────────────────
+Database Name: kehadiran.db (automatically created)
+Tables:
+  - admins (Admin accounts)
+  - courses (Available courses)
+  - registrations (User registrations)
+  - attendance (Attendance records)
+
+⚠️ TROUBLESHOOTING
+─────────────────────────────────────────────────────────────────
+
+PORT 3000 ALREADY IN USE:
+- Find and close other applications using port 3000
+- Or modify the PORT in server.js file
+- Change: const PORT = 3000; to another number (e.g., 3001)
+
+DATABASE ERRORS:
+- Delete kehadiran.db file
+- Restart the server
+- A new database will be auto-created
+
+CANNOT CONNECT:
+- Make sure server is running
+- Check that URL is http://localhost:3000
+- Check browser console for error messages (F12)
+- Check server terminal for error messages
+
+ADMIN LOGIN FAILED:
+- Ensure you typed: admin (username) and admin123 (password)
+- Check that Caps Lock is OFF
+- Clear browser cache and try again
+
+🎨 FEATURES IMPLEMENTED
+─────────────────────────────────────────────────────────────────
+✓ Secure admin login with password protection
+✓ User course registration system (3 courses)
+✓ Attendance marking with timestamp
+✓ Advanced search and filtering
+✓ Beautiful and responsive UI design
+✓ Real-time data management
+✓ Complete data persistence
+✓ Time tracking (hours, minutes, seconds)
+✓ Course categorization with color badges
+✓ Manual form entry
+✓ Data validation
+
+📞 SUPPORT
+─────────────────────────────────────────────────────────────────
+For issues:
+1. Check browser console (F12 → Console tab)
+2. Check server terminal for error messages
+3. Refer to README.md for detailed documentation
+4. Verify all required files are in the folder
+
+💡 TIPS
+─────────────────────────────────────────────────────────────────
+- Keep the server terminal open while using the application
+- Don't close the server terminal until you want to stop the app
+- Use Ctrl+C in the terminal to stop the server
+- You can use the browser's back button for navigation
+- All data is stored in the kehadiran.db file
+- Admin can export data by copying the database file
+- Refresh the page to reload data from database
+
+🎯 READY TO USE
+─────────────────────────────────────────────────────────────────
+The application is now fully set up and ready to use!
+
+To start:
+1. Double-click START.bat OR
+2. Run: node server.js from the KEHADIRAN_KE_MASJID folder
+3. Open http://localhost:3000 in your browser
+
+Created: February 10, 2026
+Version: 1.0.0
+Status: Fully Functional ✓
+
+═════════════════════════════════════════════════════════════════

@@ -1,0 +1,533 @@
+<!-- User Login Page -->
+        <div id="userLoginPage" class="page" style="display: none;">
+            <div class="container">
+                <div class="row justify-content-center align-items-center min-vh-100">
+                    <div class="col-md-5">
+                        <div class="card shadow-lg border-0 auth-card">
+                            <div class="card-body p-5">
+                                <h2 class="text-center mb-4"><i class="fas fa-user text-primary"></i> User Login</h2>
+                                <form id="userLoginForm">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Identity Card (IC)</label>
+                                        <input type="text" class="form-control form-control-lg" id="userLoginIC" placeholder="Enter your IC number" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Login</button>
+                                </form>
+                                <hr class="my-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100 fw-bold" onclick="app.switchToUserRegister()">
+                                    <i class="fas fa-user-plus"></i> User Registration
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosque Course Attendance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #198754;">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="javascript:void(0)" onclick="app.switchToHome()"><i class="fas fa-mosque"></i> Mosque Course Attendance System</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item" id="logoutBtn" style="display: none;">
+                            <button class="btn btn-light btn-sm" onclick="app.logout()">Logout</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Homepage -->
+        <div id="homePage" class="page">
+            <!-- Hero Section (Islamic Design) -->
+            <div class="hero-section py-5" style="background: #198754; min-height: 350px; color: #fff; position: relative; overflow: hidden;">
+                <!-- Islamic star pattern SVG background -->
+                <svg width="100%" height="100%" style="position:absolute;top:0;left:0;z-index:0;opacity:0.13;pointer-events:none;" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <symbol id="star" viewBox="0 0 24 24">
+                      <polygon points="12,2 15,10 24,10 17,15 19,24 12,19 5,24 7,15 0,10 9,10" fill="#fff"/>
+                    </symbol>
+                  </defs>
+                  <g>
+                    <use href="#star" x="40" y="40" width="32" height="32"/>
+                    <use href="#star" x="200" y="100" width="24" height="24"/>
+                    <use href="#star" x="400" y="60" width="18" height="18"/>
+                    <use href="#star" x="700" y="120" width="28" height="28"/>
+                    <use href="#star" x="900" y="30" width="20" height="20"/>
+                    <use href="#star" x="1100" y="80" width="30" height="30"/>
+                    <use href="#star" x="200" y="200" width="16" height="16"/>
+                    <use href="#star" x="600" y="200" width="22" height="22"/>
+                    <use href="#star" x="1000" y="180" width="18" height="18"/>
+                  </g>
+                </svg>
+                <div class="container h-100 position-relative" style="z-index:1;">
+                    <div class="row h-100 align-items-center">
+                        <div class="col-lg-6 col-md-7 mb-4 mb-md-0">
+                            <h1 class="display-4 fw-bold mb-3"><i class="fas fa-mosque me-2"></i>Mosque Course Attendance</h1>
+                            <p class="lead mb-4">Manage mosque course registrations and attendance easily, quickly, and modernly.</p>
+                            <div class="d-flex gap-3 flex-wrap">
+                                <button class="btn btn-light btn-lg shadow" onclick="app.switchToUserRegister()">
+                                    <i class="fas fa-user-plus"></i> Register for Course
+                                </button>
+                                <button class="btn btn-info btn-lg shadow" onclick="app.switchToUserAttendance()">
+                                    <i class="fas fa-clipboard-check"></i> Mark Attendance
+                                </button>
+                                <button class="btn btn-success btn-lg shadow" onclick="app.showUserDashboard()">
+                                    <i class="fas fa-user"></i> View My Dashboard
+                                </button>
+                                <button class="btn btn-outline-light btn-lg shadow" onclick="app.switchToAdminLoginPage()">
+                                    <i class="fas fa-sign-in-alt"></i> Admin Login
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-5 text-center">
+                            <img src="masjid.jpg" alt="Mosque" class="img-fluid rounded shadow-lg" style="max-height: 250px; object-fit: cover; border: 5px solid #fff;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section (Islamic Design) -->
+            <section class="features-section py-5" style="background: #e8f5e9;">
+                <div class="container">
+                    <h2 class="text-center mb-5 section-title fw-bold" style="color:#198754;">Main Features</h2>
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-md-4">
+                            <div class="feature-card card h-100 text-center border-0 shadow-sm p-4 transition-hover" style="transition: transform 0.2s; background: #fff;">
+                                <div class="feature-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+                                    <i class="fas fa-pen-fancy"></i>
+                                </div>
+                                <h5 class="fw-bold mb-2">Easy Course Registration</h5>
+                                <p class="text-muted">Register for mosque courses online quickly and user-friendly.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card card h-100 text-center border-0 shadow-sm p-4 transition-hover" style="transition: transform 0.2s; background: #fff;">
+                                <div class="feature-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h5 class="fw-bold mb-2">Digital Attendance Record</h5>
+                                <p class="text-muted">Monitor course participant attendance automatically and accurately.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card card h-100 text-center border-0 shadow-sm p-4 transition-hover" style="transition: transform 0.2s; background: #fff;">
+                                <div class="feature-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px; font-size: 2rem;">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h5 class="fw-bold mb-2">Reports & Statistics</h5>
+                                <p class="text-muted">Get attendance reports and statistics with just one click.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <style>
+            .feature-card:hover {
+                transform: translateY(-8px) scale(1.03);
+                box-shadow: 0 8px 32px rgba(25,135,84,0.12);
+            }
+            </style>
+
+            <!-- CTA Section -->
+            <section class="cta-section py-5 bg-light">
+                <!-- CTA section removed as requested -->
+            </section>
+        </div>
+
+        <!-- User Dashboard Page -->
+        <div id="userDashboardPage" class="page" style="display: none;">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-7">
+                        <div class="card shadow-lg border-0">
+                            <div class="card-header bg-success text-white p-4">
+                                <h3 class="mb-0"><i class="fas fa-user"></i> My Dashboard</h3>
+                            </div>
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3">User Details</h5>
+                                <form id="userDashboardForm">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Full Name</label>
+                                        <input type="text" class="form-control" id="dashName" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">IC Number</label>
+                                        <input type="text" class="form-control" id="dashIC" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Email</label>
+                                        <input type="email" class="form-control" id="dashEmail">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Phone</label>
+                                        <input type="text" class="form-control" id="dashPhone">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Course</label>
+                                        <select class="form-select" id="dashCourse" required></select>
+                                    </div>
+                                </form>
+                                <hr>
+                                <h5 class="fw-bold mb-3">Attendance History</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Date</th>
+                                                <th>Time</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="userDashboardAttendanceBody">
+                                            <!-- Attendance history will be populated by JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <button class="btn btn-secondary mt-3" onclick="app.switchToHome()">Back to Home</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Page -->
+        <div id="adminLoginPage" class="page" style="display: none;">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card shadow-lg border-0 auth-card">
+                            <div class="card-body p-5">
+                                <h2 class="text-center mb-4"><i class="fas fa-user-shield text-primary"></i> Admin Login</h2>
+                                <form id="loginForm">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Username</label>
+                                        <input type="text" class="form-control form-control-lg" id="loginUsername" placeholder="Enter admin username" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Password</label>
+                                        <input type="password" class="form-control form-control-lg" id="loginPassword" placeholder="Enter password" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Login</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Registration Page -->
+        <div id="userRegisterPage" class="page" style="display: none;">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow-lg border-0">
+                            <div class="card-header bg-success text-white p-4">
+                                <h3 class="mb-0"><i class="fas fa-pen-fancy"></i> Register for Course</h3>
+                            </div>
+                            <div class="card-body p-4">
+                                <form id="registrationForm">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Full Name</label>
+                                        <input type="text" class="form-control form-control-lg" id="regName" placeholder="Enter your full name" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Identity Card (IC)</label>
+                                        <input type="text" class="form-control form-control-lg" id="regIC" placeholder="Enter your IC number" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Email</label>
+                                        <input type="email" class="form-control form-control-lg" id="regEmail" placeholder="Enter your email">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Phone Number</label>
+                                        <input type="tel" class="form-control form-control-lg" id="regPhone" placeholder="Enter your phone number">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Select Course</label>
+                                        <select class="form-select form-select-lg" id="regCourse" required>
+                                            <option value="">-- Choose a course --</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mb-2">
+                                        <i class="fas fa-check-circle"></i> Register
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-lg w-100 fw-bold" onclick="app.switchToLogin()">
+                                        Back to Login
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Attendance Page -->
+        <div id="userAttendancePage" class="page" style="display: none;">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow-lg border-0">
+                            <div class="card-header bg-info text-white p-4">
+                                <h3 class="mb-0"><i class="fas fa-clipboard-check"></i> Mark Attendance</h3>
+                            </div>
+                            <div class="card-body p-4">
+                                <!-- Display saved user profile here after registration -->
+                                <div id="userProfile"></div>
+                                <form id="attendanceForm" onsubmit="event.preventDefault(); app.handleAttendanceSubmit();">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Full Name</label>
+                                        <input type="text" class="form-control form-control-lg" id="attName" placeholder="Enter your full name" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Identity Card (IC)</label>
+                                        <input type="text" class="form-control form-control-lg" id="attIC" placeholder="Enter your IC number" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Phone Number</label>
+                                        <input type="tel" class="form-control form-control-lg" id="attPhone" placeholder="Enter your phone number">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Email</label>
+                                        <input type="email" class="form-control form-control-lg" id="attEmail" placeholder="Enter your email">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Select Course</label>
+                                        <select class="form-select form-select-lg" id="attCourse" required>
+                                            <option value="">-- Choose a course --</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-info btn-lg w-100 fw-bold mb-2">
+                                        <i class="fas fa-check"></i> Mark Present
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-lg w-100 fw-bold" onclick="app.switchToLogin()">
+                                        Back to Login
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="page" style="display: none;">
+            <div class="container-fluid py-4">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <h2 class="fw-bold"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" id="regTab" data-bs-toggle="tab" data-bs-target="#registrationTab">
+                                    <i class="fas fa-users"></i> Registrations
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="attTab" data-bs-toggle="tab" data-bs-target="#attendanceTab">
+                                    <i class="fas fa-check-double"></i> Attendance
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Registrations Tab -->
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="registrationTab">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-list"></i> Course Registrations</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="regFilterCourse">
+                                            <option value="">All Courses</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" id="regSearchInput" placeholder="Search by name or IC...">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-primary w-100" onclick="app.loadRegistrations()">
+                                            <i class="fas fa-search"></i> Search
+                                        </button>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="d-flex justify-content-end mb-2">
+                                    <button class="btn btn-success me-2" onclick="app.printReport()">
+                                        <i class="fas fa-print"></i> Print Report
+                                    </button>
+                                    <button class="btn btn-info" onclick="app.viewReport()">
+                                        <i class="fas fa-file-alt"></i> View Report
+                                    </button>
+                                </div>
+                                <div class="table-responsive" id="reportTableWrap">
+                                    <table class="table table-hover" id="reportTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Name</th>
+                                                <th>IC Number</th>
+                                                <th>Email</th>
+                                                <th>Phone</th>
+                                                <th>Course</th>
+                                                <th>Registration Date</th>
+                                                <th>Registration Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="registrationTableBody">
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted">Loading...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Tab -->
+                    <div class="tab-pane fade" id="attendanceTab">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Attendance Records</h5>
+                            </div>
+                            <div class="card-body">
+                                <!-- Attendance statistics -->
+                                <div class="mb-4" id="attendanceStat"></div>
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <select class="form-select" id="attFilterCourse">
+                                            <option value="">All Courses</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="date" class="form-control" id="attDateFilter">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" class="form-control" id="attSearchInput" placeholder="Search by name or IC...">
+                                    </div>
+                                    <div class="col-md-3 d-flex gap-2">
+                                        <button class="btn btn-info w-100" onclick="app.loadAttendance()">
+                                            <i class="fas fa-search"></i> Search
+                                        </button>
+                                        <button class="btn btn-success w-100" onclick="app.printReport()">
+                                            <i class="fas fa-print"></i> Print Report
+                                        </button>
+                                        <button class="btn btn-info w-100" onclick="app.viewAttendanceReport()">
+                                            <i class="fas fa-file-alt"></i> View Report
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive" id="attendanceTableWrap">
+                                    <table class="table table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Name</th>
+                                                <th>IC Number</th>
+                                                <th>Phone</th>
+                                                <th>Email</th>
+                                                <th>Course</th>
+                                                <th>Date</th>
+                                                <th>Time</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="attendanceTableBody">
+                                            <tr>
+                                                <td colspan="9" class="text-center text-muted">Loading...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal fade" id="alertModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="alertTitle">Alert</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="alertMessage"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <!-- Your main JS file -->
+    <script src="app.js"></script>
+
+    <!-- Alert Modal -->
+    <div class="modal fade" id="alertModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="alertTitle">Alert</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="alertMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

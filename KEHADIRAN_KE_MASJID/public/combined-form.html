@@ -1,0 +1,46 @@
+<!-- Combined Registration + Attendance Form -->
+<div id="combinedFormPage" class="page" style="display: none;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-success text-white p-4">
+                        <h3 class="mb-0"><i class="fas fa-pen-fancy"></i> Register & Mark Attendance</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="combinedForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Full Name</label>
+                                <input type="text" class="form-control form-control-lg" id="combName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Identity Card (IC)</label>
+                                <input type="text" class="form-control form-control-lg" id="combIC" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" class="form-control form-control-lg" id="combEmail">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Phone Number</label>
+                                <input type="tel" class="form-control form-control-lg" id="combPhone">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Select Course</label>
+                                <select class="form-select form-select-lg" id="combCourse" required>
+                                    <option value="">-- Choose a course --</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mb-2">
+                                <i class="fas fa-check-circle"></i> Register & Mark Attendance
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-lg w-100 fw-bold" onclick="app.switchToHome()">
+                                Back to Home
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
